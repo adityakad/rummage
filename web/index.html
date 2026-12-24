@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rummage</title>
+<meta name="description" content="A shop search that forgives typos, understands what you mean, and takes a photo or a drawing.">
+<meta name="theme-color" content="#f7faf8">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="air" aria-hidden="true"><div id="beam"></div></div>
+
+<header>
+  <h1><a href="/">Rummage</a></h1>
+  <form id="ask" role="search">
+    <label id="lead" for="q" hidden>Like this, but</label>
+    <textarea id="q" name="q" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" enterkeyhint="search" placeholder="Type what you want" aria-label="Type what you want"></textarea>
+  </form>
+  <p id="say" role="status"></p>
+  <p id="ways">
+    <button type="button" id="photo">Use a photo</button>
+    <button type="button" id="draw">Draw it</button>
+    <button type="button" id="versus" hidden aria-pressed="false">Compare with the old search</button>
+    <button type="button" id="again" hidden>Start again</button>
+  </p>
+  <input id="file" type="file" accept="image/*" hidden>
+</header>
+
+<main id="finds" aria-label="What was found" hidden>
+  <div id="first"></div>
+  <ol id="rest"></ol>
+  <button type="button" id="more" hidden>Show more</button>
+</main>
+
+<div id="pad" hidden>
+  <canvas aria-label="Drawing area" tabindex="0"></canvas>
+  <p><span>Draw it anywhere. A rough outline is enough.</span> <button type="button" id="done">Find it</button> <button type="button" id="wipe">Rub out</button> <button type="button" id="stop">Cancel</button></p>
+</div>
+
+<footer>
+  <button type="button" id="how">How good is it?</button>
+  <a href="https://github.com/adityakad/rummage">Code</a>
+  <a href="https://adityakad.github.io">Aditya Kadlimatti</a>
+</footer>
+
+<dialog id="exam" aria-labelledby="examt">
+  <form method="dialog"><button>Close</button></form>
+  <h2 id="examt">How good is it?</h2>
+  <p>Amazon once asked people to judge whether products matched 130,000 real shoppers' searches. 634 of the test searches have a right answer in this shop. These bars show how often it came up in the first ten.</p>
+  <div id="scores"></div>
+  <p>These are minimums. People only judged a few products per search, so a good answer nobody had judged counts as a miss. The settings were tuned on other searches, never on these. Other sizes and colours of the same thing are folded together on the page, but counted one by one here.</p>
+  <p>The old search is a recipe from an earlier project: 40% meaning, 30% spelling, 30% keywords. It had never been tested.</p>
+  <h3>What the colours mean</h3>
+  <p>They follow a real airport scanner. <b class="o">Orange</b> is cloth, food, wood and paper. <b class="g">Green</b> is glass and plastic. <b class="b">Blue</b> is metal. Here the colour is a guess from the kind of product.</p>
+  <h3>Credits</h3>
+  <p>20,167 products and photos from <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> by Amazon.com (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; backgrounds removed and pictures shrunk). Searches from Amazon's <a href="https://github.com/amazon-science/esci-data">Shopping Queries Dataset</a> (Apache 2.0). Nothing here is for sale, and Amazon has no part in this project.</p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

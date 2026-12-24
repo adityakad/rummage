@@ -1,0 +1,54 @@
+{
+ "groups": [
+  {
+   "name": "634 searches, as people typed them",
+   "bars": [
+    {
+     "name": "Old search",
+     "v": 54.9,
+     "c": "#8fa3c7"
+    },
+    {
+     "name": "Rummage",
+     "v": 63.7,
+     "c": "#145abe"
+    }
+   ]
+  },
+  {
+   "name": "602 of them with a typo added",
+   "bars": [
+    {
+     "name": "Old search",
+     "v": 36.7,
+     "c": "#8fa3c7"
+    },
+    {
+     "name": "Rummage",
+     "v": 62.1,
+     "c": "#145abe"
+    }
+   ]
+  },
+  {
+   "name": "600 product photos, made to look like phone pictures",
+   "bars": [
+    {
+     "name": "Rummage",
+     "v": 92.8,
+     "c": "#f07814"
+    }
+   ]
+  },
+  {
+   "name": "387 completely different photos of the same product",
+   "bars": [
+    {
+     "name": "Rummage",
+     "v": 45.7,
+     "c": "#f07814"
+    }
+   ]
+  }
+ ]
+}

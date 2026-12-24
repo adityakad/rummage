@@ -1,0 +1,78 @@
+:root { --paper: #f7faf8; --ink: #0b2a63; --soft: #3d598c; --o: #c65a06; --g: #1f7d3a; --b: #145abe; --side: clamp(20px, 4vw, 60px); }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; position: relative; min-height: 100dvh; overflow-x: clip; color: var(--ink); font: 400 18px/1.4 "Reddit Sans Condensed", "Arial Narrow", sans-serif; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; font-weight: inherit; }
+button, a { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-align: left; }
+button:hover, a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--b); outline-offset: 4px; }
+
+#stage { position: absolute; top: 0; left: 0; width: 100%; touch-action: pan-y; }
+#air { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+#beam { position: absolute; top: 0; left: 0; width: 180px; height: 100%; pointer-events: none; opacity: 0; mix-blend-mode: multiply; will-change: transform;
+  background: linear-gradient(90deg, transparent, #7fd0f03d 78%, #1b7fd0 98.6%, #fff 98.6%); }
+#beam.on { opacity: 1; }
+
+header { position: relative; padding: 22px var(--side) 0; pointer-events: none; }
+header > * { pointer-events: auto; }
+h1 a { font-weight: 600; text-decoration: none; }
+form#ask { display: flex; align-items: baseline; gap: .28em; margin-top: 4px; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.12; letter-spacing: -.02em; }
+#lead { flex: none; }
+#q { flex: 1; width: 100%; font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0 0 .06em; outline: 0; caret-color: #f07814; appearance: none; resize: none; overflow: hidden; display: block; line-height: inherit; }
+#q::placeholder { color: #6d83ab; opacity: 1; }
+#say { min-height: 1.4em; max-width: 62ch; color: var(--soft); text-wrap: pretty; }
+#say button, #ways button { color: var(--ink); }
+#ways { display: flex; flex-wrap: wrap; gap: 4px 22px; width: fit-content; margin-top: 8px; }
+
+/* The pictures are drawn on the stage. These are the buttons and words that lie over them. */
+.find { position: absolute; display: block; text-decoration: none; line-height: 1.18; font-size: 16px; opacity: 0; transition: opacity .35s; }
+.find.in { opacity: 1; }
+.find img { display: none; }
+.flat .find img { display: block; position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--ph); object-fit: contain; object-position: 0 100%; }
+.find .hit { position: absolute; left: 0; right: 0; bottom: calc(100% + 9px); height: var(--ph); }
+.find:focus-visible { outline: 0; }
+.find:focus-visible .hit { outline: 3px solid var(--b); outline-offset: 4px; }
+.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 500; }
+.find:disabled { cursor: default; color: inherit; }
+.find:enabled:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.versions { display: block; margin-top: 1px; color: var(--soft); }
+.why { display: flex; gap: 3px; height: 4px; margin-top: 6px; max-width: 150px; }
+.why i { flex: 1; background: linear-gradient(currentColor 0 0) 0 / calc(var(--v) * 100%) 100% no-repeat, #0b2a6317; }
+.why .words, .key .words { color: #0b2a63; } .why .meaning, .key .meaning { color: #4a6cb0; } .why .look, .key .look { color: #93a9d4; }
+#first { position: absolute; }
+#first .find { position: static; }
+.about { margin-top: 10px; font-size: 16px; line-height: 1.35; color: var(--soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.key { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; margin-top: 10px; font-size: 16px; max-width: 260px; }
+.key i { height: 5px; background: linear-gradient(currentColor 0 0) 0 / calc(var(--v) * 100%) 100% no-repeat, #0b2a6317; }
+.team { position: absolute; font-size: 26px; letter-spacing: -.01em; line-height: 1.2; }
+.team small { display: block; font-size: 16px; letter-spacing: 0; color: var(--soft); }
+#more { position: absolute; font-size: 20px; }
+
+#pad { position: fixed; inset: 0; z-index: 5; background: #f7faf8d9; }
+#pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+#pad p { position: absolute; left: var(--side); right: var(--side); bottom: 28px; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 22px; pointer-events: none; }
+#pad button { pointer-events: auto; } #done { font-weight: 600; }
+
+footer { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 0 22px; padding: 7px var(--side); font-size: 16px; background: #f7faf8e8; }
+
+dialog { width: min(680px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; border: 0; padding: 26px clamp(20px, 5vw, 48px) 60px; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: #0b2a6359; }
+dialog form { position: sticky; top: 0; text-align: right; }
+dialog h2 { font-size: 46px; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 14px; }
+dialog h3 { font-size: 24px; margin: 30px 0 4px; }
+dialog p { max-width: 58ch; margin-top: 10px; }
+dialog .o { color: var(--o); } dialog .g { color: var(--g); } dialog .b { color: var(--b); }
+.score { margin: 24px 0; } .score h3 { margin: 0 0 8px; }
+.bar { display: grid; grid-template-columns: 108px 1fr 52px; gap: 12px; align-items: center; margin: 5px 0; }
+.bar span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar i { position: relative; height: 26px; background: #0b2a630f; }
+.bar i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--c); mix-blend-mode: multiply; }
+
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  header { padding-top: 14px; }
+  form#ask.but { flex-direction: column; gap: 0; }
+  .find { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
