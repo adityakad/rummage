@@ -29,8 +29,6 @@ jobs:
       - name: Tests
         run: python -m pytest -q
       - name: Start it for real, use every part of it and measure its memory
-        env:
-          MALLOC_ARENA_MAX: "2"
         run: |
           uvicorn rummage.server:app --port 8000 &
           python tests/live.py http://localhost:8000 $!

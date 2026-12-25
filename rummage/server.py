@@ -29,6 +29,7 @@ Image.MAX_IMAGE_PIXELS = 2_000_000
 hits: dict[tuple[str, str], deque] = defaultdict(deque)
 counting, making_old = threading.Lock(), threading.Lock()
 at_once = threading.Semaphore(2)
+looking = threading.Lock()          # one photo at a time. Opened up, a big one takes 100 times the memory of its file.
 shop: Shop
 spots: np.ndarray
 old: Old | None = None
@@ -104,17 +105,18 @@ def like(request: Request, i: int, but: str = Query("", max_length=80), n: int =
 
 
 def see(data: bytes, but: str, n: int, drawing: bool) -> dict:
-    try:
-        with Image.open(io.BytesIO(data)) as im:
-            if im.format not in ("JPEG", "PNG", "WEBP"):
-                raise ValueError
-            im.load()
-            picture = im.convert("RGB")
-    except Exception:
-        raise HTTPException(415, "That file isn't a photo I can open. Try a JPG or a PNG.") from None
-    with at_once:
-        start = time.perf_counter()
-        return answer(shop.drawing(picture, n) if drawing else shop.see(picture, but, n), start)
+    with looking:
+        try:
+            with Image.open(io.BytesIO(data)) as im:
+                if im.format not in ("JPEG", "PNG", "WEBP") or im.width * im.height > Image.MAX_IMAGE_PIXELS:
+                    raise ValueError
+                im.load()
+                picture = im.convert("RGB")
+        except Exception:
+            raise HTTPException(415, "That file isn't a photo I can open. Try a JPG or a PNG.") from None
+        with at_once:
+            start = time.perf_counter()
+            return answer(shop.drawing(picture, n) if drawing else shop.see(picture, but, n), start)
 
 
 @app.post("/api/photo")

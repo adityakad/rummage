@@ -43,7 +43,7 @@ Three judges mark every product, and the marks are added up.
 
 **"Like this, but red"** starts with what looks and reads like the first thing, then favours the ones that match the change.
 
-Everything runs on an ordinary processor with no paid services. A search takes about 0.05 seconds and the whole server needs about 400 MB of memory. Photos you upload are looked at once and never saved.
+Everything runs on an ordinary processor with no paid services. A search takes about 0.05 seconds and the whole server needs about 420 MB of memory, or 450 in a crowd. Photos you upload are looked at once and never saved.
 
 ## Run it
 
