@@ -14,7 +14,7 @@ import re
 from collections import Counter
 
 import numpy as np
-from PIL import ImageFilter
+from PIL import Image
 
 from .keywords import Keywords
 from .models import Looker, Reader, unit
@@ -29,6 +29,17 @@ def even(x):
     """Put a judge's marks on one scale: 0 is a typical product, 1 is the best one."""
     mid = float(np.median(x))
     return np.clip((x - mid) / max(float(x.max()) - mid, 1e-6), 0, 1)
+
+
+def thicker(picture, by):
+    """Every pixel becomes the darkest one within a few steps, so thin pen lines get thick."""
+    x = np.asarray(picture)
+    for axis in (0, 1):
+        wide = np.pad(x, [(by, by) if a == axis else (0, 0) for a in range(x.ndim)], mode='edge')
+        many = x.shape[axis]; part = lambda i: wide[i:i + many] if axis == 0 else wide[:, i:i + many]
+        x = part(0).copy()
+        for i in range(1, 2 * by + 1): np.minimum(x, part(i), out=x)      # one step at a time, to need little memory
+    return Image.fromarray(x)
 
 
 class Shop:
@@ -116,7 +127,7 @@ class Shop:
 
     def drawing(self, picture, n=24):
         """Guess what it's a drawing of, then look for that, favouring the ones shaped like the drawing."""
-        v = unit(self.look.photos([picture, picture.filter(ImageFilter.MinFilter(5)), picture.filter(ImageFilter.MinFilter(9))]).sum(0))      # thin, thicker, thickest
+        v = unit(self.look.photos([picture, thicker(picture, 2), thicker(picture, 4)]).sum(0))      # thin, thicker, thickest
         sure = self.drawn @ v; o = np.argsort(-sure); p = np.exp((sure[o[:5]] - sure[o[0]]) * 60); guess = [self.drawable[i] for i in o[:5]]
         s = sum(share * (.5 * self.by_words(self.drawable[i], self.drawable[i]) + .7 * even(self.meaning @ self.read([self.drawable[i]])[0])) for i, share in zip(o[:3], p[:3] / p[:3].sum()))
         shape = even(self.looks @ unit((v - self.mid) @ self.turn)); s = s + .45 * shape
