@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: rummage
+    runtime: python
+    plan: free # 512 MB of memory. tests/live.py checks that it fits.
+    buildCommand: pip install -r requirements.txt && python -m rummage.fetch
+    startCommand: uvicorn rummage.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # wait for GitHub Actions
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: MALLOC_ARENA_MAX # stops Linux from holding on to memory it has finished with
+        value: "2"

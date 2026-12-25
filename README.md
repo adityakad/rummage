@@ -64,6 +64,8 @@ pip install pytest httpx
 pytest
 ```
 
+`tests/live.py` uses a running copy the way a visitor would. On Linux it also fails if the server needs more than 470 MB, because the free host stops anything over 512.
+
 ## Files
 
 - `rummage/shop.py`: the three judges, "like this, but" and drawings

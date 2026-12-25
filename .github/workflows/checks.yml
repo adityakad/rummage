@@ -1,0 +1,36 @@
+name: Checks
+
+# Render waits for these to pass before it deploys (autoDeployTrigger in render.yaml).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest==9.0.2 httpx==0.28.1
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-${{ hashFiles('rummage/fetch.py') }}
+      - name: Get the two models
+        run: python -m rummage.fetch
+      - name: Tests
+        run: python -m pytest -q
+      - name: Start it for real, use every part of it and measure its memory
+        env:
+          MALLOC_ARENA_MAX: "2"
+        run: |
+          uvicorn rummage.server:app --port 8000 &
+          python tests/live.py http://localhost:8000 $!
